@@ -1,10 +1,10 @@
-// Unified catalog of the seven museum-grade natural history monographs
+// Unified catalog of the natural history monographs
 export const LIBRARY_META = {
   id: 'codex-naturae',
   titleZh: '万物息书',
   titleEn: 'CODEX NATURAE',
-  taglineZh: '八卷博物典藏 · 从纳米至星海、沧海头足与深海莹光的科学图鉴',
-  taglineEn: 'Eight Scientific Monographs · From Nanometers to Worlds & Luminous Seas',
+  taglineZh: '九卷博物典藏 · 从纳米至星海，从深海到雪山',
+  taglineEn: 'Nine Scientific Monographs · From Nanometers to Worlds, Oceans to High Peaks',
   edition: 'COLLECTIO I · MMXXVI',
 };
 
@@ -240,6 +240,30 @@ export const VOLUMES = [
     descEn: 'A luxury sapphire abyssal aquarium showcasing 20 iconic jellyfish—from Moon, Pacific Sea Nettle, and Lion\'s Mane to Phantom, Fried Egg, Atolla, Fireworks, Cosmic, and Box Jellies—ascending continuously in live scale-accurate schools with custom GLSL 3D shaders and bioluminescent interaction.',
     immersiveLabelZh: '深海莹光',
     immersiveLabelEn: 'Abyssal Glow',
+  },
+  {
+    id: 'felidae',
+    roman: 'IX',
+    titleZh: '绒息猫书',
+    titleEn: 'FELIDAE',
+    latinSub: 'Mammalia · Carnivora',
+    href: 'felidae.html',
+    layout: 'habitat',
+    count: 5,
+    unitZh: '种猫科动物',
+    unitEn: 'Wild cats',
+    scaleRange: '46 — 230 cm',
+    themeBg: '#faf6ee',
+    themeSurface: '#efe5d5',
+    themeAccent: '#a35026',
+    themeAccent2: '#56674c',
+    themeInk: '#362b22',
+    heroImg: 'assets/felidae/snow-small.webp',
+    previewImgs: ['manul','serval','fishing','tiger'].map(id => `assets/felidae/${id}-small.webp`),
+    descZh: '从雪山到湿地，探访雪豹、兔狲、薮猫、渔猫和虎。拨动高草，点起涟漪，转动毛绒小猫，记录五种野生猫科动物的生存本领。',
+    descEn: 'Visit five wild cats from alpine cliffs to wetlands. Rustle the grass, ripple a pond, rotate plush models and collect field observations.',
+    immersiveLabelZh: '野猫观察',
+    immersiveLabelEn: 'Wild Cat Watch',
   },
 ];
 

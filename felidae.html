@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>绒息猫书 · FELIDAE | 万物息书</title>
+  <meta name="description" content="翻开万物息书第九卷，从雪山到湿地，认识雪豹、兔狲、薮猫、渔猫与虎。转动立体模型，观察耳朵、脚掌和长尾的秘密。">
+  <meta name="theme-color" content="#faf6ed">
+  <link rel="icon" href="assets/felidae/mark.svg">
+  <link rel="stylesheet" href="css/felidae.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      <img src="assets/felidae/mark.svg" alt="" width="52" height="52">
+      <span><b>绒息猫书</b><small>FELIDAE</small></span>
+    </a>
+    <nav id="nav"></nav>
+    <div id="tools"></div>
+  </header>
+  <main>
+    <section id="habitat">
+      <div id="scene">
+        <div id="art"></div>
+        <canvas id="weather" aria-hidden="true"></canvas>
+        <div id="markers"></div>
+      </div>
+      <article id="entry"></article>
+      <div id="viewer"></div>
+    </section>
+    <section id="shelf"></section>
+  </main>
+  <footer id="footer"></footer>
+  <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <noscript>请启用 JavaScript 浏览图鉴。 Please enable JavaScript to explore.</noscript>
+  <script type="module" src="js/felidae.js"></script>
+</body>
+</html>

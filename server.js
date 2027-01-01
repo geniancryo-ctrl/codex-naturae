@@ -19,6 +19,7 @@ const CLEAN_ALIASES = new Map([
   ['/trilobites', '/trilobites.html'],
   ['/cephalopods', '/cephalopods.html'],
   ['/jellyfish', '/jellyfish.html'],
+  ['/felidae', '/felidae.html'],
 ]);
 
 const BLOCKED_FILES = new Set(['/server.js', '/package.json']);
