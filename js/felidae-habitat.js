@@ -4,7 +4,7 @@ export function habitat(canvas){
   const seeds=Array.from({length:156},()=>[Math.random(),Math.random(),Math.random()]);
   function render(now){
     ctx.clearRect(0,0,w,h);
-    const snow=scene==='snow',water=['tiger','fishing'].includes(scene);
+    const snow=['snow','lynx'].includes(scene),water=['tiger','fishing','jaguar'].includes(scene);
     const t=(now-start)/1000;
     if(water&&active){
       ctx.strokeStyle='#fff8e3';ctx.lineWidth=1.2;
@@ -35,7 +35,7 @@ export function habitat(canvas){
   function resize(){
     cancelAnimationFrame(frame);
     w=canvas.width=canvas.clientWidth;h=canvas.height=canvas.clientHeight;
-    if(!reduced.matches&&!document.hidden)frame=requestAnimationFrame(render);
+    if(w&&h&&!reduced.matches&&!document.hidden)frame=requestAnimationFrame(render);
   }
   new ResizeObserver(resize).observe(canvas);
   document.addEventListener('visibilitychange',()=>{
@@ -58,12 +58,12 @@ export function habitat(canvas){
   function effect(id){
     if(!bed)return;
     if(id==='snow')breeze(450,.22,3);
-    else if(id==='fishing'||id==='tiger'){
+    else if(id==='fishing'||id==='tiger'||id==='jaguar'){
       breeze(800,.35,1.5);breeze(2900,.13,.6,.12);
     }else for(let n=0;n<3;n++)breeze(id==='manul'?350:2600,.14,.43,n*.19);
   }
   function ambient(){
-    return breeze(({snow:260,manul:480,serval:1300,fishing:850,tiger:620})[scene],.085);
+    return breeze(({snow:260,manul:480,serval:1300,fishing:850,tiger:620,lynx:310,jaguar:940,land0:750,land1:1080,land2:310})[scene]??620,.085);
   }
   return {
     set(id,on){

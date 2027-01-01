@@ -5,7 +5,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect width=%2736%27 height=%2736%27 rx=%278%27 fill=%27%23071019%27/%3E%3Cpath d=%27M18 9C14 6.5 8.5 6.8 4.5 9.2V27.5C8.5 25.1 14 25.1 18 28C22 25.1 27.5 25.1 31.5 27.5V9.2C27.5 6.8 22 6.5 18 9Z%27 stroke=%27%23d4b982%27 stroke-width=%271.8%27 fill=%27none%27/%3E%3C/svg%3E" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>万物息书 · CODEX NATURAE — 九卷博物典藏总览厅</title>
-  <meta name="description" content="九卷科学博物图鉴：《零息毒书》《原息微书》《晶息矿书》《穹息星书》《渊息古书》《甲息虫书》《螺息沧书》《莹息母书》《绒息猫书》——从纳米病毒到系外行星、古生物、海洋生物与野生猫科动物。" />
+  <meta name="description" content="九卷科学博物图鉴：《零息毒书》《原息微书》《晶息矿书》《穹息星书》《渊息古书》《甲息虫书》《螺息沧书》《莹息母书》《绒息猫书》——从纳米病毒到系外行星、古生物、海洋生物与猫科动物。" />
   <link rel="stylesheet" href="css/themes.css" />
   <link rel="stylesheet" href="css/base.css" />
   <style>
@@ -46,7 +46,7 @@
       <div class="portal-edition" id="portalEdition">COLLECTIO I · MMXXVI</div>
       <h1 class="portal-h1" id="portalTitle">万物息书</h1>
       <div class="portal-en">CODEX NATURAE</div>
-      <p class="portal-desc" id="portalDesc">九卷以自然科学为骨、以博物馆馆藏美学为衣的数字博物志。自 26 纳米的噬菌体起，穿行原核暗场、七大晶系宝石、地球与系外行星、早古生代石版星图、三叶虫典藏柜与头足动物沧海厅，潜入水母的荧光世界，再登上雪山，探访野生猫科动物。</p>
+      <p class="portal-desc" id="portalDesc">九卷以自然科学为骨、以博物馆馆藏美学为衣的数字博物志。自 26 纳米的噬菌体起，穿行原核暗场、七大晶系宝石、地球与系外行星、早古生代石版星图、三叶虫典藏柜与头足动物沧海厅，潜入水母的荧光世界，最后走进猫科大家庭。</p>
     </section>
 
     <section class="portal-showcase" id="portalShowcase" aria-label="Interactive Highlights"></section>
@@ -54,7 +54,7 @@
     <section class="portal-grid" id="portalGrid"></section>
 
     <footer class="portal-footer" id="portalFooterWrap">
-      <div id="portalFooter">万物息书 · CODEX NATURAE — 220 枚典藏标本 · 科学数据核验自 ICTV / NCBI / IMA / NASA Exoplanet Archive / PBDB / Treatise K, L &amp; O / WoRMS</div>
+      <div id="portalFooter">万物息书 · CODEX NATURAE — 229 枚典藏标本 · 科学数据核验自 ICTV / NCBI / IMA / NASA Exoplanet Archive / PBDB / Treatise K, L &amp; O / WoRMS</div>
       <div class="portal-footer-meta">
         <span id="portalDisclosure">零外链字体与追踪 · 单图 3DGS / GLSL 光线步进 / Blender 4.0 PBR 实时渲染</span>
         <button class="footer-link-btn" id="portalAboutBtn" type="button">关于与素材来源</button>
@@ -79,13 +79,13 @@
 
     const SHOWCASE_DEMOS = [
       {
-        href: 'felidae.html#snow',
+        href: 'felidae.html',
         img: 'assets/felidae/snow-small.webp',
         badge: 'FELIDAE · IX',
-        titleZh: '雪豹',
-        titleEn: 'Snow Leopard',
-        metaZh: '毛绒立体观察 · 让雪豹裹起尾巴',
-        metaEn: '3D plush · Watch a tail wrap',
+        titleZh: '猫科全家福',
+        titleEn: 'The Cat Family',
+        metaZh: '十四种猫同框 · 点击认识它们',
+        metaEn: 'Meet fourteen cats side by side',
         accent: '#efbf89',
       },
       {
@@ -177,7 +177,7 @@
       );
       document.getElementById('portalAboutBody').innerHTML = lang === 'zh'
         ? `
-          <p><strong>《万物息书 · CODEX NATURAE》</strong>是一部由九卷独立美学风格组成的互动数字自然史图鉴，共收录 220 枚典藏标本。</p>
+          <p><strong>《万物息书 · CODEX NATURAE》</strong>是一部由九卷独立美学风格组成的互动数字自然史图鉴，共收录 229 枚典藏标本。</p>
           <ul>
             <li><strong>视觉图鉴</strong>：前五卷、第七卷《螺息沧书》与第八卷《莹息母书》为博物志与水族箱背光微距透明 WebP（头足卷 18 种有壳化石原图严格只绘外壳）；第六卷《甲息虫书》由本地 <strong>Blender 4.0 Cycles</strong> 渲染背面图谱。</li>
             <li><strong>3DGS 实景全覆盖</strong>：前三大卷全部 <strong>79 枚标本</strong>（病毒 25 + 细菌 29 + 矿物 25）均经 <code>VAST-AI/TripoSplat</code> 重建为 Morton 排序 SPZ v3，由本地托管 <code>Three.js</code> 与 <code>Spark 2.5.0</code> 实时渲染。</li>
@@ -189,7 +189,7 @@
           </ul>
         `
         : `
-          <p><strong>CODEX NATURAE</strong> is a nine-volume interactive natural history museum featuring 220 curated specimens.</p>
+          <p><strong>CODEX NATURAE</strong> is a nine-volume interactive natural history museum featuring 229 curated specimens.</p>
           <ul>
             <li><strong>Plates</strong>: Volumes I–V, VII &amp; VIII feature museum-grade transparent WebP plates (Vol. VII strictly shell-only for 18 shelled species; Vol. VIII backlit aquarium macro portraits); Vol. VI dorsal plates are rendered in local <strong>Blender 4.0 Cycles</strong>.</li>
             <li><strong>Full 79-Specimen 3DGS</strong>: All <strong>79 specimens</strong> across Volumes I–III are single-image <code>VAST-AI/TripoSplat</code> reconstructions in Morton-sorted SPZ v3, rendered locally with self-hosted <code>Three.js</code> + <code>Spark 2.5.0</code>.</li>
@@ -206,13 +206,13 @@
       document.getElementById('portalTitle').textContent = t(LIBRARY_META.titleZh, LIBRARY_META.titleEn);
       document.getElementById('portalEdition').textContent = LIBRARY_META.edition;
       document.getElementById('portalDesc').textContent = t(
-        '九卷以自然科学为骨、以博物馆馆藏美学为衣的数字博物志。自 26 纳米的噬菌体起，穿行原核暗场、七大晶系宝石、地球与系外行星、早古生代石版星图、三叶虫典藏柜与头足动物沧海厅，潜入水母的荧光世界，再登上雪山，探访野生猫科动物。',
-        'Nine museum-grade scientific monographs united under one archival roof—spanning 26 nm virions, darkfield Domain Bacteria, seven crystal systems, Earth & Mars vs. exoplanets, Paleozoic lithographs, articulated global trilobites, a sunlit proportional cephalopod mural, a jellyfish aquarium, and a field guide to wild cats.'
+        '九卷以自然科学为骨、以博物馆馆藏美学为衣的数字博物志。自 26 纳米的噬菌体起，穿行原核暗场、七大晶系宝石、地球与系外行星、早古生代石版星图、三叶虫典藏柜与头足动物沧海厅，潜入水母的荧光世界，最后走进猫科大家庭。',
+        'Nine museum-grade scientific monographs united under one archival roof—spanning 26 nm virions, darkfield Domain Bacteria, seven crystal systems, Earth & Mars vs. exoplanets, Paleozoic lithographs, articulated global trilobites, a sunlit proportional cephalopod mural, a jellyfish aquarium, and a field guide to the cat family.'
       );
       document.getElementById('portalLangBtn').textContent = lang === 'zh' ? '中' : 'EN';
       document.getElementById('portalFooter').textContent = t(
-        '万物息书 · CODEX NATURAE — 220 枚典藏标本 · 科学数据核验自 ICTV / NCBI / IMA / NASA Exoplanet Archive / PBDB / Treatise K, L & O / WoRMS',
-        'CODEX NATURAE — 220 Curated Specimens · Verified against ICTV / NCBI / IMA / NASA Exoplanet Archive / PBDB / Treatise K, L & O / WoRMS'
+        '万物息书 · CODEX NATURAE — 229 枚典藏标本 · 科学数据核验自 ICTV / NCBI / IMA / NASA Exoplanet Archive / PBDB / Treatise K, L & O / WoRMS',
+        'CODEX NATURAE — 229 Curated Specimens · Verified against ICTV / NCBI / IMA / NASA Exoplanet Archive / PBDB / Treatise K, L & O / WoRMS'
       );
       document.getElementById('portalDisclosure').textContent = t(
         '零外链字体与追踪 · 3DGS / GLSL 光线步进 / Blender 4.0 PBR / GLSL 荧光水母 · 收藏仅存于本地',
@@ -226,7 +226,7 @@
 
       document.getElementById('portalShowcase').innerHTML = `
         <div class="showcase-head">
-          <span class="showcase-kicker">${t('✦ 九卷 220 枚博物典藏 · 互动精选直达', '✦ Nine Volumes · 220 Specimens · Interactive Highlights')}</span>
+          <span class="showcase-kicker">${t('✦ 九卷 229 枚博物典藏 · 互动精选直达', '✦ Nine Volumes · 229 Specimens · Interactive Highlights')}</span>
           <span class="showcase-note">${t('79 枚 3DGS + 29 颗 GLSL 行星 + 59 种 Blender 3D + 20 种荧光水母实时 3D', '79 3DGS + 29 GLSL worlds + 59 Blender GLBs + 20 volumetric jellyfish')}</span>
         </div>
         <div class="showcase-grid">
