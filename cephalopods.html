@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect width=%2736%27 height=%2736%27 rx=%278%27 fill=%27%23eef3f6%27/%3E%3Cpath d=%27M18 18c0-2.2 1.8-4 4-4s4 1.8 4 4c0 4.4-3.6 8-8 8-6.6 0-12-5.4-12-12C6 9 11 4.5 18 4.5%27 stroke=%27%230d6e7c%27 stroke-width=%272%27 stroke-linecap=%27round%27 fill=%27none%27/%3E%3Ccircle cx=%2718%27 cy=%2718%27 r=%271.8%27 fill=%27%23b5883b%27/%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>螺息沧书 · CEPHALOPODA — 古今头足动物与 Blender 3D 典藏</title>
+  <meta name="description" content="精选奥陶纪至今 34 种古今头足动物，涵盖菊石、角石、鹦鹉螺与小飞象章鱼、吸血鬼章鱼、拟态章鱼、毯子章鱼、萤火鱿等明星现生头足；采用无方框沧海比例群游画卷与博物水粉精绘外壳原图，支持 Blender 4.0 物种专属海洋游泳与点击反馈互动。" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/base.css" />
+</head>
+<body data-theme="cephalopods" data-layout="pelagic">
+  <div id="app"></div>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./js/vendor/three.module.min.js",
+      "three/addons/loaders/GLTFLoader.js": "./js/vendor/GLTFLoader.js",
+      "three/addons/utils/BufferGeometryUtils.js": "./js/vendor/BufferGeometryUtils.js"
+    }
+  }
+  </script>
+  <script type="module">
+    import { initBookApp } from './js/core.js';
+    import { BOOK_CONFIG, SPECIMENS } from './js/data/cephalopods.js';
+    initBookApp(BOOK_CONFIG, SPECIMENS);
+  </script>
+</body>
+</html>

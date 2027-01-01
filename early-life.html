@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect width=%2736%27 height=%2736%27 rx=%278%27 fill=%27%23071019%27/%3E%3Cpath d=%27M18 9C14 6.5 8.5 6.8 4.5 9.2V27.5C8.5 25.1 14 25.1 18 28C22 25.1 27.5 25.1 31.5 27.5V9.2C27.5 6.8 22 6.5 18 9Z%27 stroke=%27%23d4b982%27 stroke-width=%271.8%27 fill=%27none%27/%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>渊息古书 · PALAEOZOICA — 早古生代生命石版星图</title>
+  <meta name="description" content="19 世纪博物石版画风格呈现 28 种寒武纪、奥陶纪与志留纪标志古生物，支持无级缩放拖拽星图、地层年表与同尺对比。" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/base.css" />
+</head>
+<body data-theme="early-life" data-layout="constellation">
+  <div id="app"></div>
+  <script type="module">
+    import { initBookApp } from './js/core.js';
+    import { BOOK_CONFIG, SPECIMENS } from './js/data/early-life.js';
+    initBookApp(BOOK_CONFIG, SPECIMENS);
+  </script>
+</body>
+</html>

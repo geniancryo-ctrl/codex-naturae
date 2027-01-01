@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect width=%2736%27 height=%2736%27 rx=%278%27 fill=%27%23071019%27/%3E%3Cpath d=%27M18 9C14 6.5 8.5 6.8 4.5 9.2V27.5C8.5 25.1 14 25.1 18 28C22 25.1 27.5 25.1 31.5 27.5V9.2C27.5 6.8 22 6.5 18 9Z%27 stroke=%27%23d4b982%27 stroke-width=%271.8%27 fill=%27none%27/%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>穹息星书 · EXOPLANETAE — 系外行星全景图谱（地球·火星基准）</title>
+  <meta name="description" content="以地球与火星为双基准尺，全景对比 27 颗非凡太阳系外行星：温度×半径光谱图、同尺大小比较与 NASA 核验档案。" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/base.css" />
+</head>
+<body data-theme="exoplanets" data-layout="wall">
+  <div id="app"></div>
+  <script type="module">
+    import { initBookApp } from './js/core.js';
+    import { BOOK_CONFIG, SPECIMENS } from './js/data/exoplanets.js';
+    initBookApp(BOOK_CONFIG, SPECIMENS);
+  </script>
+</body>
+</html>

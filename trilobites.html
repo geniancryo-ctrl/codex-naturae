@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect width=%2736%27 height=%2736%27 rx=%278%27 fill=%27%2313110e%27/%3E%3Cpath d=%27M18 7C12.5 7 9 11.2 9 16.5C9 23.2 13 28 18 29C23 28 27 23.2 27 16.5C27 11.2 23.5 7 18 7Z%27 stroke=%27%23d6a45e%27 stroke-width=%271.7%27 fill=%27none%27/%3E%3Cpath d=%27M14 10V27M22 10V27M9.5 16.5H26.5M10.5 21.5H25.5%27 stroke=%27%23d6a45e%27 stroke-width=%271.2%27 opacity=%270.75%27/%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>甲息虫书 · TRILOBITA — 全球三叶虫物种与 Blender 3D 典藏</title>
+  <meta name="description" content="精选全球寒武纪至二叠纪 25 种代表性三叶虫，首页呈现背面高清典藏图谱，详情页提供本地 Blender 4.0 雕塑与烘焙贴图的可卷曲 3D 标本及全球化石产区分布图。" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/base.css" />
+</head>
+<body data-theme="trilobites" data-layout="plate">
+  <div id="app"></div>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./js/vendor/three.module.min.js",
+      "three/addons/loaders/GLTFLoader.js": "./js/vendor/GLTFLoader.js",
+      "three/addons/utils/BufferGeometryUtils.js": "./js/vendor/BufferGeometryUtils.js"
+    }
+  }
+  </script>
+  <script type="module">
+    import { initBookApp } from './js/core.js';
+    import { BOOK_CONFIG, SPECIMENS } from './js/data/trilobites.js';
+    initBookApp(BOOK_CONFIG, SPECIMENS);
+  </script>
+</body>
+</html>

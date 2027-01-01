@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect width=%2736%27 height=%2736%27 rx=%278%27 fill=%27%23071019%27/%3E%3Cpath d=%27M18 9C14 6.5 8.5 6.8 4.5 9.2V27.5C8.5 25.1 14 25.1 18 28C22 25.1 27.5 25.1 31.5 27.5V9.2C27.5 6.8 22 6.5 18 9Z%27 stroke=%27%23d4b982%27 stroke-width=%271.8%27 fill=%27none%27/%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>万物息书 · CODEX NATURAE — 七卷博物典藏总览厅</title>
+  <meta name="description" content="七卷科学博物图鉴：《零息毒书》《原息微书》《晶息矿书》《穹息星书》《渊息古书》《甲息虫书》《螺息沧书》——从纳米病毒到系外行星、三叶虫与古今头足动物的典藏级视觉百科。" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/base.css" />
+</head>
+<body data-theme="portal">
+  <header class="site-nav">
+    <div class="nav-left">
+      <a href="index.html" class="brand-link">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M18 9C14 6.5 8.5 6.8 4.5 9.2V27.5C8.5 25.1 14 25.1 18 28C22 25.1 27.5 25.1 31.5 27.5V9.2C27.5 6.8 22 6.5 18 9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M18 9V28" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="18" cy="17.5" r="2.1" fill="currentColor" opacity="0.8"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-zh">万物息书</span>
+          <span class="brand-en">CODEX NATURAE</span>
+        </span>
+      </a>
+    </div>
+    <nav class="nav-tabs" aria-label="Volumes" id="portalNav"></nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="portalLangBtn" type="button">中 / EN</button>
+    </div>
+  </header>
+
+  <main class="portal-wrap">
+    <section class="portal-hero">
+      <div class="portal-edition" id="portalEdition">COLLECTIO I · MMXXVI</div>
+      <h1 class="portal-h1" id="portalTitle">万物息书</h1>
+      <div class="portal-en">CODEX NATURAE</div>
+      <p class="portal-desc" id="portalDesc">七卷以自然科学为骨、以博物馆馆藏美学为衣的数字博物志。自 26 纳米的噬菌体起，穿行原核暗场、七大晶系宝石、地球火星与系外异星、早古生代石版星图、全球三叶虫灰岩典藏柜，最终抵达明澈典雅的古今头足动物沧海厅。</p>
+    </section>
+
+    <section class="portal-showcase" id="portalShowcase" aria-label="3D Flagship Demos"></section>
+
+    <section class="portal-grid" id="portalGrid"></section>
+
+    <footer class="portal-footer" id="portalFooterWrap">
+      <div id="portalFooter">万物息书 · CODEX NATURAE — 195 枚典藏标本 · 科学数据核验自 ICTV / NCBI / IMA / NASA Exoplanet Archive / PBDB / Treatise K, L &amp; O / WoRMS</div>
+      <div class="portal-footer-meta">
+        <span id="portalDisclosure">零外链字体与追踪 · 单图 3DGS / GLSL 光线步进 / Blender 4.0 PBR 实时渲染</span>
+        <button class="footer-link-btn" id="portalAboutBtn" type="button">关于与素材来源</button>
+      </div>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="portalAboutBackdrop" role="dialog" aria-modal="true" hidden>
+    <div class="about-modal">
+      <button class="modal-close" id="portalAboutClose" type="button" aria-label="Close">×</button>
+      <div class="mono-kicker">PROVENANCE &amp; LICENSE</div>
+      <h2 class="about-title" id="portalAboutTitle">关于《万物息书》与素材来源</h2>
+      <div class="about-body" id="portalAboutBody"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { LIBRARY_META, VOLUMES } from './js/data/catalog.js';
+
+    let lang = localStorage.getItem('codex_lang') || 'zh';
+    const t = (zh, en) => (lang === 'zh' ? zh : en);
+
+    const SHOWCASE_DEMOS = [
+      {
+        href: 'viruses.html#open=v15',
+        img: 'assets/viruses/v15.webp',
+        badge: '✦ 3DGS',
+        titleZh: '新冠病毒',
+        titleEn: 'SARS-CoV-2',
+        metaZh: '262k 高斯 · 点击增殖分裂',
+        metaEn: '262k Gaussians · Click to divide',
+        accent: '#6ecdc2',
+      },
+      {
+        href: 'bacteria.html#open=b05',
+        img: 'assets/bacteria/b05.webp',
+        badge: '✦ 3DGS',
+        titleZh: '霍乱弧菌',
+        titleEn: 'Vibrio cholerae',
+        metaZh: '262k 高斯 · 点击摆鞭逃逸',
+        metaEn: '262k Gaussians · Click to dart',
+        accent: '#7cd4b8',
+      },
+      {
+        href: 'minerals.html#open=hero',
+        img: 'assets/minerals/hero.webp',
+        badge: '✦ 3DGS',
+        titleZh: '哥伦比亚祖母绿',
+        titleEn: 'Colombian Emerald',
+        metaZh: '262k 高斯 · 点击生长晶簇',
+        metaEn: '262k Gaussians · Click to grow',
+        accent: '#59c78a',
+      },
+      {
+        href: 'exoplanets.html#open=hero',
+        img: 'assets/exoplanets/hero.webp',
+        badge: 'GLSL 3D',
+        titleZh: 'J1407b 超级光环',
+        titleEn: 'J1407b Ringworld',
+        metaZh: '实时光线步进 · 多视角切换',
+        metaEn: 'Raymarched 3D · View presets',
+        accent: '#d4b982',
+      },
+      {
+        href: 'trilobites.html#open=hero',
+        img: 'assets/trilobites/hero.webp',
+        badge: 'Blender 3D',
+        titleZh: '三叉戟瓦利塞罗虫',
+        titleEn: 'Walliserops',
+        metaZh: '精雕烘焙 PBR · 卷曲防御与附肢透视',
+        metaEn: 'Blender PBR GLB · Enroll & limbs',
+        accent: '#d6a45e',
+      },
+      {
+        href: 'cephalopods.html#open=hero',
+        img: 'assets/cephalopods/hero.webp',
+        badge: 'Blender 3D',
+        titleZh: '斑彩宽菊石',
+        titleEn: 'Placenticeras meeki',
+        metaZh: '精雕缝合线 · 活体软躯体与半剖气室',
+        metaEn: 'Fractal sutures · Soft body & cutaway',
+        accent: '#1f9ba8',
+      },
+      {
+        href: 'jellyfish.html#open=j01',
+        img: 'assets/jellyfish/j01.webp',
+        badge: 'GLSL 水母',
+        titleZh: '太平洋海刺水母',
+        titleEn: 'Pacific Sea Nettle',
+        metaZh: '实时荧光着色器 · 刺丝鞭击互动',
+        metaEn: 'Volumetric GLSL · Tentacle whip',
+        accent: '#ffaa38',
+      },
+      {
+        href: 'jellyfish.html#open=j14',
+        img: 'assets/jellyfish/j14.webp',
+        badge: '深海荧光',
+        titleZh: '警报水母',
+        titleEn: 'Atolla wyvillei',
+        metaZh: '旋转电蓝灯环 · 紫外黑光模式',
+        metaEn: 'Burglar-alarm strobe · UV mode',
+        accent: '#3be8ff',
+      },
+    ];
+
+    function renderAbout() {
+      document.getElementById('portalAboutTitle').textContent = t(
+        '关于《万物息书》与素材来源',
+        'About Codex Naturae & Provenance'
+      );
+      document.getElementById('portalAboutBody').innerHTML = lang === 'zh'
+        ? `
+          <p><strong>《万物息书 · CODEX NATURAE》</strong>是一部由八卷独立美学风格组成的互动数字自然史图鉴，共收录 215 枚典藏标本。</p>
+          <ul>
+            <li><strong>视觉图鉴</strong>：前五卷、第七卷《螺息沧书》与第八卷《莹息母书》为博物志与水族箱背光微距透明 WebP（头足卷 18 种有壳化石原图严格只绘外壳）；第六卷《甲息虫书》由本地 <strong>Blender 4.0 Cycles</strong> 渲染背面图谱。</li>
+            <li><strong>3DGS 实景全覆盖</strong>：前三大卷全部 <strong>79 枚标本</strong>（病毒 25 + 细菌 29 + 矿物 25）均经 <code>VAST-AI/TripoSplat</code> 重建为 Morton 排序 SPZ v3，由本地托管 <code>Three.js</code> 与 <code>Spark 2.5.0</code> 实时渲染。</li>
+            <li><strong>Blender PBR、GLSL 着色器与光线步进</strong>：《甲息虫书》25 种三叶虫与《螺息沧书》34 种头足动物为关节化 <code>.glb</code> 模型；《莹息母书》20 种世界水母配备实时 GLSL 体积透光着色器、解剖荧光与紫外黑光灯模式；《穹息星书》使用 GLSL 光线步进；《渊息古书》永久保持纯平面石版画质感。</li>
+            <li><strong>环境音效</strong>：零外部音频文件，纯 Web Audio 实时合成，默认静音，点击顶部喇叭图标开启。</li>
+            <li><strong>科学核验来源</strong>：ICTV、NCBI Taxonomy、IMA 矿物名录、NASA Exoplanet Archive、PBDB、<em>Treatise on Invertebrate Paleontology (Parts K, L &amp; O)</em> 与 WoRMS。</li>
+            <li><strong>隐私声明</strong>：零外部字体、零统计脚本、零定位与个人数据收集；收藏、中心排布与语言偏好仅保存在当前浏览器 <code>localStorage</code>。</li>
+          </ul>
+        `
+        : `
+          <p><strong>CODEX NATURAE</strong> is an eight-volume interactive natural history museum featuring 215 curated specimens.</p>
+          <ul>
+            <li><strong>Plates</strong>: Volumes I–V, VII &amp; VIII feature museum-grade transparent WebP plates (Vol. VII strictly shell-only for 18 shelled species; Vol. VIII backlit aquarium macro portraits); Vol. VI dorsal plates are rendered in local <strong>Blender 4.0 Cycles</strong>.</li>
+            <li><strong>Full 79-Specimen 3DGS</strong>: All <strong>79 specimens</strong> across Volumes I–III are single-image <code>VAST-AI/TripoSplat</code> reconstructions in Morton-sorted SPZ v3, rendered locally with self-hosted <code>Three.js</code> + <code>Spark 2.5.0</code>.</li>
+            <li><strong>Blender PBR, Volumetric GLSL &amp; Raymarching</strong>: Vol. VI delivers 25 articulated trilobite <code>.glb</code>s; Vol. VII delivers 34 cephalopod <code>.glb</code>s with 6 ocean swimming/click actions; Vol. VIII delivers 20 live GLSL volumetric jellyfish with anatomy glow, UV mode &amp; 4 pulse behaviors; Exoplanets uses GLSL raymarching; Early Life stays strictly flat stone-lithograph.</li>
+            <li><strong>Audio</strong>: Zero-asset procedural Web Audio soundscape, muted by default.</li>
+            <li><strong>Scientific References</strong>: ICTV, NCBI Taxonomy, IMA Mineral List, NASA Exoplanet Archive, PBDB, <em>Treatise on Invertebrate Paleontology (Parts K, L &amp; O)</em>, and WoRMS.</li>
+            <li><strong>Privacy</strong>: Zero external font hosts, analytics, GPS, or personal data collection. Collections and layouts stay local in browser <code>localStorage</code>.</li>
+          </ul>
+        `;
+    }
+
+    function render() {
+      document.getElementById('portalTitle').textContent = t(LIBRARY_META.titleZh, LIBRARY_META.titleEn);
+      document.getElementById('portalEdition').textContent = LIBRARY_META.edition;
+      document.getElementById('portalDesc').textContent = t(
+        '八卷以自然科学为骨、以博物馆馆藏美学为衣的数字博物志。自 26 纳米的噬菌体起，穿行原核暗场、七大晶系宝石、地球火星与系外异星、早古生代石版星图、全球三叶虫灰岩典藏柜、沧海比例群游头足画卷，最终步入深蓝奢华的世界水母透明水族箱。',
+        'Eight museum-grade scientific monographs united under one archival roof—spanning 26 nm virions, darkfield Domain Bacteria, seven crystal systems, Earth & Mars vs. exoplanets, Paleozoic lithographs, articulated global trilobites, a sunlit proportional cephalopod mural, and a luxury sapphire world jellyfish aquarium.'
+      );
+      document.getElementById('portalLangBtn').textContent = lang === 'zh' ? '中' : 'EN';
+      document.getElementById('portalFooter').textContent = t(
+        '万物息书 · CODEX NATURAE — 215 枚典藏标本 · 科学数据核验自 ICTV / NCBI / IMA / NASA Exoplanet Archive / PBDB / Treatise K, L & O / WoRMS',
+        'CODEX NATURAE — 215 Curated Specimens · Verified against ICTV / NCBI / IMA / NASA Exoplanet Archive / PBDB / Treatise K, L & O / WoRMS'
+      );
+      document.getElementById('portalDisclosure').textContent = t(
+        '零外链字体与追踪 · 3DGS / GLSL 光线步进 / Blender 4.0 PBR / GLSL 荧光水母 · 收藏仅存于本地',
+        'Zero external fonts or trackers · 3DGS, GLSL raymarching, Blender 4.0 PBR & volumetric jellyfish · Local-only saves'
+      );
+      document.getElementById('portalAboutBtn').textContent = t('关于与素材来源', 'About & Sources');
+
+      document.getElementById('portalNav').innerHTML = VOLUMES.map((v) =>
+        `<a class="nav-tab" href="${v.href}">${v.roman} · ${t(v.titleZh, v.titleEn)}</a>`
+      ).join('');
+
+      document.getElementById('portalShowcase').innerHTML = `
+        <div class="showcase-head">
+          <span class="showcase-kicker">${t('✦ 八卷 215 枚博物典藏 · 3D 精选直达', '✦ Eight Volumes · 215 Specimens · 3D Quick Launch')}</span>
+          <span class="showcase-note">${t('79 枚 3DGS + 29 颗 GLSL 行星 + 59 种 Blender 3D + 20 种荧光水母实时 3D', '79 3DGS + 29 GLSL worlds + 59 Blender GLBs + 20 volumetric jellyfish')}</span>
+        </div>
+        <div class="showcase-grid">
+          ${SHOWCASE_DEMOS.map((d) => `
+            <a class="showcase-card" href="${d.href}" style="--sc-accent:${d.accent};">
+              <span class="showcase-thumb"><img src="${d.img}" alt="${t(d.titleZh, d.titleEn)}" loading="eager" /></span>
+              <span class="showcase-info">
+                <span class="showcase-badge">${d.badge}</span>
+                <span class="showcase-title">${t(d.titleZh, d.titleEn)}</span>
+                <span class="showcase-meta">${t(d.metaZh, d.metaEn)}</span>
+              </span>
+            </a>
+          `).join('')}
+        </div>
+      `;
+
+      document.getElementById('portalGrid').innerHTML = VOLUMES.map((v) => {
+        const isLight = v.id === 'early-life' || v.id === 'cephalopods';
+        const fg = v.id === 'cephalopods' ? '#102636' : (isLight ? '#1c2a24' : v.themeInk);
+        const borderCol = v.id === 'cephalopods'
+          ? 'rgba(13,110,124,0.24)'
+          : (v.id === 'jellyfish'
+            ? 'rgba(86,224,245,0.28)'
+            : (isLight ? 'rgba(28,42,36,0.18)' : 'rgba(242,236,224,0.14)'));
+        const bgGrad = v.id === 'cephalopods'
+          ? 'linear-gradient(135deg, #f9fcfd 0%, #e4eff5 56%, #f4efe3 100%)'
+          : (v.id === 'jellyfish'
+            ? 'radial-gradient(ellipse 90% 72% at 50% 18%, #0d3a70 0%, #051835 55%, #020b18 100%)'
+            : (isLight
+              ? 'linear-gradient(160deg, #f7f3e9 0%, #eae2d0 100%)'
+              : `radial-gradient(circle at 50% 35%, ${v.themeSurface} 0%, ${v.themeBg} 100%)`));
+
+        return `
+          <a class="folio-card" data-vol="${v.id}" href="${v.href}" style="background:${bgGrad};color:${fg};border-color:${borderCol};">
+            <span class="folio-roman">VOL. ${v.roman}</span>
+            <span class="folio-scale">${v.scaleRange}</span>
+            <div class="folio-visual">
+              <img src="${v.heroImg}" alt="${t(v.titleZh, v.titleEn)}" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span style=&quot;font-family:var(--font-serif);font-size:15px;letter-spacing:0.26em;opacity:0.45;&quot;>${v.titleEn}</span>');" />
+            </div>
+            <div class="folio-body">
+              <div class="folio-title-row">
+                <span class="folio-title">${t(v.titleZh, v.titleEn)}</span>
+                <span class="folio-count">${v.count} ${t(v.unitZh, v.unitEn)}</span>
+              </div>
+              <div class="folio-latin">${v.titleEn} · ${v.latinSub}</div>
+              <p class="folio-desc">${t(v.descZh, v.descEn)}</p>
+            </div>
+          </a>
+        `;
+      }).join('');
+
+      renderAbout();
+    }
+
+    const aboutBackdrop = document.getElementById('portalAboutBackdrop');
+    const closeAbout = () => {
+      aboutBackdrop.classList.remove('open');
+      aboutBackdrop.hidden = true;
+    };
+    document.getElementById('portalAboutBtn').addEventListener('click', () => {
+      aboutBackdrop.hidden = false;
+      aboutBackdrop.classList.add('open');
+    });
+    document.getElementById('portalAboutClose').addEventListener('click', closeAbout);
+    aboutBackdrop.addEventListener('click', (e) => {
+      if (e.target === aboutBackdrop) closeAbout();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !aboutBackdrop.hidden) closeAbout();
+    });
+
+    document.getElementById('portalLangBtn').addEventListener('click', () => {
+      lang = lang === 'zh' ? 'en' : 'zh';
+      localStorage.setItem('codex_lang', lang);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
